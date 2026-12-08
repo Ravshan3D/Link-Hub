@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Link Hub</title>
+  <meta name="description" content="Shaxsiy havolalar va aloqa sahifasi" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Maxsus stillar va Glassmorphism -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="min-h-screen antialiased selection:bg-purple-500/30">
+  <!-- Dekorativ fon nurlari -->
+  <div class="bg-orb bg-orb-1" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-2" aria-hidden="true"></div>
+
+  <!-- Asosiy markaziy ustun (maksimal 480px) -->
+  <main class="hub-container">
+    <!-- Yuqori boshqaruv paneli -->
+    <header class="top-bar">
+      <button
+        id="shareBtn"
+        type="button"
+        class="glass-pill-btn"
+        aria-label="Sahifani ulashish"
+        title="Ulashish"
+      >
+        <span class="icon-slot" data-icon="share-2"></span>
+        <span>Ulashish</span>
+      </button>
+
+      <button
+        id="themeToggleBtn"
+        type="button"
+        class="glass-icon-btn"
+        aria-label="Mavzuni almashtirish"
+        title="Mavzuni almashtirish"
+      >
+        <span id="themeIconSlot" class="icon-slot" data-icon="sun"></span>
+      </button>
+    </header>
+
+    <!-- Profil qismi -->
+    <section class="profile-section" aria-label="Profil ma'lumotlari">
+      <div class="avatar-wrapper">
+        <div class="avatar-glow" aria-hidden="true"></div>
+        <div id="avatarContainer" class="avatar-frame">
+          <!-- Rasm yoki monogramma JS orqali yuklanadi -->
+        </div>
+      </div>
+
+      <h1 id="profileName" class="profile-name"></h1>
+      <p id="profileBio" class="profile-bio"></p>
+
+      <div id="statusBadge" class="status-badge hidden">
+        <span class="status-dot-wrap" aria-hidden="true">
+          <span class="status-dot-ping"></span>
+          <span class="status-dot"></span>
+        </span>
+        <span id="statusText"></span>
+      </div>
+    </section>
+
+    <!-- Havolalar ro'yxati -->
+    <section id="linksContainer" class="links-sections" aria-label="Havolalar ro'yxati">
+      <!-- Kategoriyalar va kartalar JS orqali yaratiladi -->
+    </section>
+
+    <!-- Pastki qism -->
+    <footer class="hub-footer">
+      <p id="footerText"></p>
+    </footer>
+  </main>
+
+  <!-- Ulashish (Share) Modal Oynasi -->
+  <div
+    id="shareModal"
+    class="modal-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="shareModalTitle"
+    hidden
+  >
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-card glass-card">
+      <div class="modal-header">
+        <h2 id="shareModalTitle" class="modal-title">Sahifani ulashish</h2>
+        <button
+          id="closeModalBtn"
+          type="button"
+          class="glass-icon-btn modal-close-btn"
+          aria-label="Yopish"
+        >
+          <span class="icon-slot" data-icon="x"></span>
+        </button>
+      </div>
+
+      <p class="modal-subtitle">
+        QR-kodni skanerlang yoki quyidagi havolani nusxalab ulashing
+      </p>
+
+      <div class="qr-wrapper">
+        <div id="qrCodeContainer" class="qr-box" aria-label="Sahifa QR-kodi"></div>
+      </div>
+
+      <div class="share-url-row">
+        <input
+          id="shareUrlInput"
+          type="text"
+          readonly
+          class="share-url-input"
+          aria-label="Sahifa havolasi"
+        />
+        <button id="copyShareUrlBtn" type="button" class="copy-url-btn">
+          <span class="icon-slot" data-icon="copy"></span>
+          <span>Nusxalash</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast xabarnomasi -->
+  <div id="toast" class="toast-notification" role="status" aria-live="polite">
+    <span class="toast-icon icon-slot" data-icon="check"></span>
+    <span id="toastMessage">Nusxalandi!</span>
+  </div>
+
+  <!-- Ma'lumotlar va ilova logikasi -->
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
